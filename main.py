@@ -1,5 +1,7 @@
 #imports
 import pygame, sys, math, time
+from PieceClasses.pawn import Pawn
+from allocateID import SetId
 pygame.init()
 #display
 SW = 1000
@@ -12,6 +14,11 @@ def ImgSetup(path):
     oldimg = pygame.image.load(path)
     img = pygame.transform.scale(oldimg, (100, 100))
     return img
+#placesdic
+Places = {
+    
+}
+#load imgs into memory
 WPawn = ImgSetup('Pieces/white/whitepawn.png')
 BPawn = ImgSetup('Pieces/black/blackpawn.png')
 WRook = ImgSetup('Pieces/white/whiterook.png')
@@ -40,8 +47,13 @@ for board_x in range(8):
         square_y = 13 + (125 * board_y)
         square_x = 13 + (125 * board_x)
         chess_board[board_y][board_x] = (square_x, square_y)
+#make pieces out of classes
+wpawn1 = Pawn()
+wpawn1.color = "w"
+wpawn1.pos = chess_board[1][1]
+wpawn1.id = SetId(wpawn1.color, wpawn1.moves, wpawn1.pos)
+print(wpawn1.id)
 #game loop
-print(chess_board[1][1])
 running = True
 while running:
     for event in pygame.event.get():

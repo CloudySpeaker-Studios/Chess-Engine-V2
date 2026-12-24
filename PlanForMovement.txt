@@ -1,0 +1,4 @@
+setup chess board first including learning bitboard 
+code classes
+split all pieces into classes 
+make a movement function 
